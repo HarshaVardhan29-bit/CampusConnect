@@ -4,16 +4,36 @@
 
 This will add Admin, Supervisor, and Staff accounts to your production MongoDB so the complaint system works.
 
-### Step 1: Create `.env` file
+### Step 1: Set environment variables
 
-Create a file named `.env` in the project root with your production credentials:
+**Option A: Create `.env` file** (recommended for local use)
 
+Create `.env` in project root:
 ```env
 CAMPUS_MODE=mongo
-MONGODB_URI=mongodb+srv://harshanaidupushadapu_db_user:mIyDeLuTcNiclPCp@cluster0.8v5a1ly.mongodb.net/campusconnect
-JWT_SECRET=0626fc6855ff5921ee2cf011fa11fa1df7b6807788d887e4226c007258c7bea588b69b68d57a926274859102fd00bb3c
-FACULTY_INVITE=campusfaculty2025
+MONGODB_URI=your-mongodb-uri-from-render-dashboard
+JWT_SECRET=your-jwt-secret-from-render-dashboard
+FACULTY_INVITE=your-faculty-code-from-render-dashboard
 ```
+
+**Option B: Export in terminal** (for one-time use)
+```bash
+# Windows PowerShell
+$env:CAMPUS_MODE="mongo"
+$env:MONGODB_URI="your-mongodb-uri"
+$env:JWT_SECRET="your-jwt-secret"
+$env:FACULTY_INVITE="your-faculty-code"
+
+# macOS/Linux
+export CAMPUS_MODE=mongo
+export MONGODB_URI="your-mongodb-uri"
+export JWT_SECRET="your-jwt-secret"
+export FACULTY_INVITE="your-faculty-code"
+```
+
+**⚠️ Get values from Render Dashboard:**
+- Go to your service → Environment
+- Copy the values you set there
 
 ### Step 2: Run the seed script
 
