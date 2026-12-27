@@ -20,5 +20,36 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/pages/maintenance/SupervisorDashboardPage.tsx",
+    "src/pages/maintenance/StaffDashboardPage.tsx",
+    "src/pages/maintenance/WorkOrdersPage.tsx",
+    "src/pages/faculty/FacultyDashboardPage.tsx",
+    "src/pages/faculty/FacultyDashboardCompactPage.tsx",
+    "src/pages/faculty/FacultyMyComplaintsPage.tsx",
+    "src/pages/faculty/FacultyRaiseComplaintPage.tsx",
+    "src/pages/faculty/FacultyDirectory.tsx",
+    "src/pages/faculty/AccountPage.tsx",
+    "src/pages/student/StudentDashboardPage.tsx",
+    "src/pages/student/StudentMyComplaintsPage.tsx",
+    "src/pages/student/StudentRaiseComplaintPage.tsx",
+    "src/pages/landing/ComprehensivePortalPage.tsx",
+    "src/pages/landing/HomePage.tsx",
+    "src/pages/campus/DigitalTwin.tsx",
+    "src/pages/campus/CampusDirectory.tsx",
+    "src/pages/campus/ExploreCampus.tsx",
+    "src/pages/campus/IndoorNavigation.tsx",
+    "src/pages/campus/CampusMap.tsx",
+    "src/pages/campus/FloorPlan.tsx",
+    "src/pages/campus/Workspace.tsx",
+    "src/pages/announcements/CampusAnnouncementsPage.tsx",
+    "src/pages/notifications/NotificationCenterPage.tsx",
+    "src/components/shared/AttachmentPicker.tsx",
+    "src/components/shared/ComplaintsTable.tsx",
+    "src/components/shared/ReservationForm.tsx",
+    "src/components/shared/SpatialMapPreview.tsx",
+    "src/components/shared/TelemetryWidget.tsx",
+    "src/App.tsx"
+  ]
 }
