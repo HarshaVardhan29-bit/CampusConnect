@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="152" height="152" viewBox="0 0 152 152" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="152" height="152" fill="url(#grad)" rx="22.8"/>
+  
+  <!-- Campus Connect Logo (Stacked Books Icon) -->
+  <g transform="translate(38, 45.6)">
+    <!-- Bottom book -->
+    <path d="M 7.6000000000000005 53.199999999999996 L 68.4 38 L 68.4 53.199999999999996 L 7.6000000000000005 68.4 Z" 
+          fill="#74ded1" opacity="0.9"/>
+    
+    <!-- Middle books (parallel lines) -->
+    <path d="M 9.12 38 L 66.88 22.8 M 9.12 45.6 L 66.88 30.400000000000002" 
+          stroke="white" stroke-width="3.04" stroke-linecap="round" fill="none"/>
+    
+    <!-- Top book pages -->
+    <path d="M 10.64 22.8 L 65.36 7.6000000000000005 L 65.36 22.8 L 10.64 38 Z" 
+          fill="white" opacity="0.95"/>
+  </g>
+</svg>

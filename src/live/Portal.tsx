@@ -7,9 +7,11 @@ import {Dashboard,Queue,NewCase,Load} from './Cases'
 import {Admin,Announcements,Faculty,Notifications,Profile} from './Community'
 import {api,Context,historyPath,home,msg,reporter,section,useData,type User,type Account,type List,type Notice,type Meta} from './client'
 import {ComprehensivePortalPage} from '../pages/landing/ComprehensivePortalPage'
+import {PWAPrompt} from './PWAPrompt'
 import '../../pilot/pilot.css'
 import './live.css'
 import './premium-landing.css'
+import './pwa.css'
 
 const Campus=lazy(()=>import('../../pilot/Campus'))
 const Indoor=lazy(()=>import('../pages/campus/IndoorNavigation'))
@@ -121,5 +123,5 @@ export default function Portal(){
  if(error)return <div className="waiting"><Load error={error} retry={()=>retry(x=>x+1)}/></div>
  if(!meta)return <Loading/>
  if(meta.storage==='file-demo'&&user&&(new URLSearchParams(location.search).has('examples')||['#/tokens','#/components'].includes(location.hash)))return <Suspense fallback={<Loading/>}><a className="sampleExit" href={'./#'+home[user.role]}>Sample screens · Return to workspace</a><Examples/></Suspense>
- return <HashRouter><Screens user={user} meta={meta} setUser={setUser}/></HashRouter>
+ return <HashRouter><Screens user={user} meta={meta} setUser={setUser}/><PWAPrompt/></HashRouter>
 }

@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════════════════
+   PWA INSTALL PROMPT & UPDATE BANNER
+   ═══════════════════════════════════════════════════════════ */
+
+/* Install Banner */
+.pwaInstallBanner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 480px;
+  width: calc(100% - 32px);
+  background: rgba(10, 20, 42, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.1);
+  z-index: 9999;
+  animation: slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.pwaDismissBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  color: rgba(190, 210, 255, 0.7);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwaDismissBtn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.pwaInstallContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pwaIcon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+}
+
+.pwaInstallText {
+  flex: 1;
+  min-width: 0;
+}
+
+.pwaInstallText strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.pwaInstallText p {
+  font-size: 13px;
+  color: rgba(170, 195, 240, 0.75);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pwaInstallActions {
+  display: flex;
+  gap: 10px;
+}
+
+.pwaLaterBtn,
+.pwaInstallBtn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pwaLaterBtn {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(190, 210, 255, 0.85);
+}
+
+.pwaLaterBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.pwaInstallBtn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+
+.pwaInstallBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+/* Update Banner */
+.pwaUpdateBanner {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 400px;
+  width: calc(100% - 32px);
+  background: rgba(10, 20, 42, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(52, 211, 153, 0.1);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  animation: slideDown 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.pwaUpdateContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pwaUpdateContent svg {
+  flex-shrink: 0;
+  color: #34d399;
+}
+
+.pwaUpdateContent strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.pwaUpdateContent p {
+  font-size: 12px;
+  color: rgba(170, 195, 240, 0.7);
+  margin: 0;
+}
+
+.pwaUpdateBtn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.pwaUpdateBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .pwaInstallBanner {
+    bottom: 16px;
+    width: calc(100% - 24px);
+    padding: 16px;
+  }
+
+  .pwaInstallContent {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pwaIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pwaIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pwaInstallText strong {
+    font-size: 14px;
+  }
+
+  .pwaInstallText p {
+    font-size: 12px;
+  }
+
+  .pwaInstallActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pwaLaterBtn,
+  .pwaInstallBtn {
+    width: 100%;
+  }
+
+  .pwaUpdateBanner {
+    top: 16px;
+    width: calc(100% - 24px);
+    padding: 14px 16px;
+  }
+
+  .pwaUpdateContent {
+    gap: 10px;
+  }
+
+  .pwaUpdateContent strong {
+    font-size: 13px;
+  }
+
+  .pwaUpdateContent p {
+    font-size: 11px;
+  }
+
+  .pwaUpdateBtn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}
+
+/* Standalone mode adjustments */
+@media (display-mode: standalone) {
+  .pwaInstallBanner {
+    display: none; /* Hide install prompt when already installed */
+  }
+}
