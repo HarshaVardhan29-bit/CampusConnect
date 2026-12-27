@@ -37,6 +37,7 @@ function Frame({user,meta,setUser,children}:{user:User|null;meta?:Meta;setUser:A
   <aside className="side"><Brand/><nav aria-label="Workspace">
    {r?<><small>{r} workspace</small>{link(home[r],'home','Dashboard')}{link(historyPath(r),'list',reporter(r)?'My complaints':'Work orders')}
     {reporter(r)&&link(section(r)+'/raise-complaint','plus','Report an issue')}
+    {r==='admin'&&link('/admin/complaints','list','All complaints')}
     {r==='admin'&&link('/admin/accounts','person','Accounts & audit')}
     {link('/announcements','news','Announcements')}{link('/notifications','bell','Notifications'+(unread?' · '+unread:''))}
    </>:link('/','home','University home')}
@@ -101,6 +102,7 @@ function Screens({meta,user,setUser}:{meta:Meta;user:User|null;setUser:Account['
     <Route path="/navigation/live" element={<Indoor/>}/>
     <Route path="/navigation/prototype" element={<Indoor simulation/>}/>
     {r==='admin'&&<Route path="/admin/accounts" element={<Admin/>}/>}
+    {r==='admin'&&<Route path="/admin/complaints" element={<Queue/>}/>}
     <Route path="*" element={fallback}/>
   </Routes>}
  </Frame></Context.Provider>

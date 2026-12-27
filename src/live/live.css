@@ -235,3 +235,87 @@
  .p4 .aurora i,.p4 .rise,.p4 .folio,.p4 .planShell,.p4 .chip,.p4 .shine::after,.p4.front h1 .grad,.p4 .authCard::before,.p4 .pill .dot,.p4 .links3 a,.p4 .metric,.p4 .ctaBand{animation:none!important}
  .p4 .links3 a,.p4 .metric,.p4.front .action,.p4.access .action.submit,.p4.front .secondary,.p4.front .frost{transition:none!important}
 }
+
+/* ── Admin Dashboard ── */
+.p4 .adminGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:28px;
+}
+.p4 .adminStatCard{
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:20px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:box-shadow .2s,transform .2s;
+}
+.p4 .adminStatCard:hover{ box-shadow:0 6px 24px rgba(37,99,235,.1); transform:translateY(-2px); }
+.p4 .adminStatIcon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:4px;
+}
+.p4 .adminStatVal{ font-size:clamp(28px,2.5vw,36px); font-weight:800; color:var(--ink); line-height:1; letter-spacing:-.5px; }
+.p4 .adminStatLabel{ font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+.p4 .adminStatTrend{ font-size:12px; font-weight:600; color:#059669; margin-top:2px; }
+.p4 .adminStatTrend.warn{ color:#d97706; }
+.p4 .adminActions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:28px;
+  padding:18px;
+  background:#f8fafd;
+  border:1px solid var(--rule);
+  border-radius:12px;
+}
+.p4 .adminActions span{ font-size:13px; font-weight:650; color:var(--muted); margin-right:4px; }
+.p4 .adminActionBtn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:9px;
+  font-size:13px;font-weight:650;
+  transition:background .16s,transform .16s;
+  text-decoration:none;
+}
+.p4 .adminActionBtn.primary{ background:var(--blue);color:#fff; }
+.p4 .adminActionBtn.primary:hover{ background:#183fa6; transform:translateY(-1px); }
+.p4 .adminActionBtn.secondary{ background:#fff;color:var(--blue);border:1px solid #c6d0df; }
+.p4 .adminActionBtn.secondary:hover{ background:#eef3ff; transform:translateY(-1px); }
+.p4 .adminSectionTitle{ font-size:13px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px; }
+@media(max-width:900px){ .p4 .adminGrid{ grid-template-columns:repeat(2,1fr); } }
+
+/* ── Mobile workspace fixes ── */
+@media(max-width:600px){
+  .p4 .page{ padding:14px 12px 32px; }
+  .p4 .welcome{ margin-bottom:16px; gap:12px; }
+  .p4 .welcome h1{ font-size:22px; }
+  .p4 .studentGrid{ display:flex; flex-direction:column; }
+  .p4 .studentGrid>section{ padding:16px 14px; border-left:none; border-bottom:1px solid var(--rule); }
+  .p4 .campusbox,.p4 .office,.p4 .brief{ border-left:none; }
+  .p4 .ticket{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .p4 .ticket b{ font-size:14px; }
+  .p4 .mast{ padding:8px 12px; min-height:56px; }
+  .p4 .mast b{ font-size:13px; }
+  .p4 .demotag{ display:none; }
+  .p4 .sheet{ padding:14px 12px; }
+  .p4 .qform .pair{ grid-template-columns:1fr; }
+  .p4 .specs{ grid-template-columns:1fr; gap:6px; }
+  .p4 .specs dt{ color:var(--muted); font-size:11px; margin-top:8px; }
+  .p4 .adminGrid{ grid-template-columns:1fr 1fr !important; gap:10px !important; }
+  .p4 .adminStatCard{ padding:16px 14px !important; }
+  .p4 .adminStatVal{ font-size:26px !important; }
+  .p4.access{ grid-template-columns:1fr; }
+  .p4 .accessLeft{ display:none; }
+  .p4 .accessRight{ padding:20px 16px; }
+  .p4 .authCard{ padding:20px 16px; border-radius:14px; }
+}
+@media(max-width:420px){
+  .p4 .adminGrid{ grid-template-columns:1fr !important; }
+  .p4 .adminActions{ flex-direction:column; }
+  .p4 .adminActionBtn{ width:100%; justify-content:center; }
+}

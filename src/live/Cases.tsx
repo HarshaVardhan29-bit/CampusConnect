@@ -102,6 +102,40 @@ export function Queue(){
   </section></>
 }
 function NewLink(){return <Link className="action" to={section(useAccount().user.role)+'/raise-complaint'}><Icon name="plus"/>Report an issue</Link>}
+function AdminOverview({stats,staffList}:{stats:{items:Ticket[];total:number;counts:number[]}|undefined;staffList:User[]|undefined}){
+ const open=(stats?.counts[0]||0)+(stats?.counts[1]||0)
+ const inReview=stats?.counts[3]||0
+ const resolved=stats?.counts[2]||0
+ const activeStaff=staffList?.length||0
+ const statCards=[
+  {label:'Open Complaints',value:open,icon:'handyman',bg:'#EFF6FF',color:'#2563eb',trend:open>5?'Needs attention':'On track',warn:open>5},
+  {label:'In Review',value:inReview,icon:'rate_review',bg:'#FFFBEB',color:'#d97706',trend:'Awaiting approval',warn:inReview>0},
+  {label:'Resolved',value:resolved,icon:'check_circle',bg:'#ECFDF5',color:'#059669',trend:'Total resolved',warn:false},
+  {label:'Active Staff',value:activeStaff,icon:'engineering',bg:'#F5F3FF',color:'#7c3aed',trend:'Team members',warn:false},
+ ]
+ return <>
+  <div className="adminGrid">
+   {statCards.map(c=>(
+    <div className="adminStatCard" key={c.label}>
+     <div className="adminStatIcon" style={{background:c.bg,color:c.color}}>
+      <span className="material-symbols-outlined" style={{fontSize:'20px'}}>{c.icon}</span>
+     </div>
+     <div className="adminStatVal">{c.value}</div>
+     <div className="adminStatLabel">{c.label}</div>
+     <div className={'adminStatTrend'+(c.warn?' warn':'')}>{c.trend}</div>
+    </div>
+   ))}
+  </div>
+  <div className="adminActions">
+   <span>Quick actions:</span>
+   <Link to="/admin/complaints" className="adminActionBtn primary"><Icon name="list"/>All Complaints</Link>
+   <Link to="/admin/accounts" className="adminActionBtn secondary"><Icon name="person"/>Manage Accounts</Link>
+   <Link to="/announcements" className="adminActionBtn secondary"><Icon name="news"/>Post Announcement</Link>
+   <Link to="/directory/faculty" className="adminActionBtn secondary"><Icon name="person"/>Faculty Directory</Link>
+  </div>
+ </>
+}
+
 export function Dashboard(){
  const {user}=useAccount(),r=user.role
  const [tab,filter]=useState('Active')
@@ -119,6 +153,7 @@ export function Dashboard(){
    <p>{reporter(r)?'Track requests and find your way around campus.':r==='staff'?'Accept a task and submit the finished work for review.':'Review the queue and balance work across the team.'}</p></div>
    {reporter(r)?<NewLink/>:<Link className="action" to={historyPath(r)}>Open work orders <Icon name="arrow"/></Link>}
   </div>
+  {r==='admin'&&<AdminOverview stats={stats} staffList={staff.value}/>}
   <div className="studentGrid"><section className="queue">
    <div className="between"><h2>{r==='staff'?'My work':'Service requests'}</h2><Link to={historyPath(r)}>View all <Icon name="arrow"/></Link></div>
    {!stats?<Load {...data}/>:<>
