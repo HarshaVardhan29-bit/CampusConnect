@@ -2,9 +2,9 @@ services:
   - type: web
     name: campusconnect
     runtime: node
-    region: singapore   # closest to India; change to ohio/frankfurt as needed
+    region: singapore
     plan: free
-    buildCommand: npm ci --omit=dev && npm run build
+    buildCommand: npm ci && npm run build && npm prune --omit=dev
     startCommand: node server/start.mjs
     healthCheckPath: /api/health
     envVars:
@@ -15,10 +15,10 @@ services:
       - key: HOST
         value: 0.0.0.0
       - key: MONGODB_URI
-        sync: false          # paste in Render dashboard — never commit secrets
+        sync: false
       - key: JWT_SECRET
-        generateValue: true  # Render auto-generates a secure random value
+        generateValue: true
       - key: FACULTY_INVITE
         sync: false
       - key: APP_ORIGIN
-        sync: false          # set to your https://xxx.onrender.com URL after first deploy
+        sync: false
