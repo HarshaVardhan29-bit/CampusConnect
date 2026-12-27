@@ -75,7 +75,7 @@ try{
  await p.has('.matches a[href*="ENG-B"]')
  await p.fill('[aria-label="Campus and room search"]','Bhalla')
  await p.has('.matches a[href*="place=T"]')
- for(const [path,s] of Object.entries({'/':'div.feature','/overview':'h1','/student/dashboard':'.ticket','/student/my-complaints':'.sheet .ticket','/student/profile':'input[name=name]','/notifications':'.inbox','/announcements':'.post','/directory/faculty':'.post','/explore-campus':'.plan','/navigation/directory':'.campus','/navigation/live':'.campus','/navigation/prototype':'.campus','/campus/digital-twin':'.warning'}))await p.visit(path,s)
+ for(const [path,s] of Object.entries({'/':'.premLanding','/overview':'h1','/student/dashboard':'.ticket','/student/my-complaints':'.sheet .ticket','/student/profile':'input[name=name]','/notifications':'.inbox','/announcements':'.post','/directory/faculty':'.post','/explore-campus':'.plan','/navigation/directory':'.campus','/navigation/live':'.campus','/navigation/prototype':'.campus','/campus/digital-twin':'.warning'}))await p.visit(path,s)
  await p.text('3D unavailable')
  await p.fill('input[aria-label="Search campus"]','library')
  p.find('.placeline').click();await p.text('Identity documented')

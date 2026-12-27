@@ -15,8 +15,9 @@ import postcss from 'postcss';
 // Exercise the real scene, orbit controls, transforms and ray picking without a GPU.
 // Only the WebGL drawing surface and the render scheduler are test doubles.
 const {createScene,buildings,Vector3,simulator}=bundle("export * from './src/campus/scene';export * from './src/campus/catalog';export * from './src/campus/indoor';export {Vector3} from 'three'");
-const cssFile=fs.readdirSync('dist/assets').find(f=>f.endsWith('.css'));
-const css=postcss.parse(fs.readFileSync('dist/assets/'+cssFile,'utf8'));
+const cssFile=fs.readdirSync('dist/assets').filter(f=>f.endsWith('.css')).sort((a,b)=>fs.statSync('dist/assets/'+b).size-fs.statSync('dist/assets/'+a).size)[0];
+const allCss=fs.readdirSync('dist/assets').filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync('dist/assets/'+f,'utf8')).join('\n');
+const css=postcss.parse(allCss);
 const cssAt=(width,selector,key)=>{
   let result;
   css.walkRules(rule=>{
