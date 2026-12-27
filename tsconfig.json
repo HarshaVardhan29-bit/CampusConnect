@@ -25,6 +25,12 @@
     "src/vite-env.d.ts",
     "src/live",
     "src/campus",
+    "src/pages",
+    "src/components",
+    "src/layouts",
+    "src/demo",
+    "src/mock",
+    "src/types",
     "src/index.css"
   ]
 }
