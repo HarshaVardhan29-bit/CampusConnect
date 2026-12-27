@@ -7,9 +7,22 @@ import {id,now,one} from './core.mjs'
 import bcrypt from 'bcrypt'
 import {randomBytes} from 'node:crypto'
 
+// Surface startup errors clearly — especially important on cloud platforms
+process.on('uncaughtException', err => { console.error('STARTUP ERROR:', err.message); process.exit(1) })
+process.on('unhandledRejection', err => { console.error('STARTUP ERROR:', err); process.exit(1) })
+
 const [operation,arg,role]=process.argv.slice(2)
 if(['demo','demo-seed'].includes(operation))process.env.CAMPUS_MODE='demo'
-const config=settings()
+
+let config
+try {
+  config=settings()
+} catch(err) {
+  console.error('CONFIG ERROR:', err.message)
+  console.error('Make sure CAMPUS_MODE, MONGODB_URI and JWT_SECRET are set as environment variables.')
+  process.exit(1)
+}
+
 if(!['demo','demo-seed','reset','provision','seed-demo-mongo','seed',undefined].includes(operation))throw Error('Unknown operation.')
 const db=await connect(config)
 const samples=config.demo||operation==='seed-demo-mongo'
@@ -31,7 +44,11 @@ if(operation==='reset'){
   console.log('Initial password for',arg,password)
 }else if(!operation||operation==='demo'){
   const app=createServerApp(config,db)
-  app.server.listen(config.port,config.host,()=>console.log('CampusConnect',db.mode,'http://'+config.host+':'+app.server.address().port))
+  app.server.listen(config.port,config.host,()=>{
+    const addr=app.server.address()
+    console.log('CampusConnect',db.mode,'http://'+config.host+':'+addr.port)
+    if(config.host==='0.0.0.0') console.log('Listening on all interfaces, PORT='+addr.port)
+  })
   for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>app.close())
 }
 if(operation&&operation!=='demo')await db.close()
