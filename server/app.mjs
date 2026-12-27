@@ -7,7 +7,13 @@ import {id,now,one,only,audit,ensure,field,page,newest,priorities,categories,sta
 
 export function createServerApp(config,db){
   const app=express(),server=createServer(app),api=express.Router()
-  const allowed=h=>!h.origin||h.origin===(config.origin||'http://'+h.host)
+  const allowed=h=>{
+    if(!h.origin)return true
+    if(config.origin)return h.origin===config.origin
+    // Allow same-origin: match protocol (http/https) + host
+    const protocol=h['x-forwarded-proto']||'http'
+    return h.origin===`${protocol}://${h.host}`
+  }
   const io=new Server(server,{serveClient:false,allowRequest:(req,done)=>done(null,allowed(req.headers))})
   app.disable('x-powered-by')
   app.use((req,res,next)=>{
