@@ -1,0 +1,532 @@
+{
+  "buildings": [
+    {
+      "id": "D",
+      "name": "Block D",
+      "info": "Mapped",
+      "place": "Left cluster, directly above B. The long inner opening is a strong alignment landmark.",
+      "source": "MRU references"
+    },
+    {
+      "id": "B",
+      "name": "Block B",
+      "info": "Mapped",
+      "place": "Between D and C, on the right side of the canteen area. The aerial suggests a recess or open court to the right.",
+      "source": "MRU references"
+    },
+    {
+      "id": "C",
+      "name": "Block C",
+      "info": "Mapped",
+      "place": "Long low-in-frame roof set below B. Its left edge extends well past B toward the roadside.",
+      "source": "MRU references"
+    },
+    {
+      "id": "E",
+      "name": "Block E",
+      "info": "Mapped",
+      "place": "Immediately right of D along the upper edge, left of F, above the coloured court.",
+      "source": "MRU references"
+    },
+    {
+      "id": "F",
+      "name": "Block F",
+      "info": "Mapped",
+      "place": "Beside E and above the right side of the court. A pale connector or extension is visible to its right.",
+      "source": "MRU references"
+    },
+    {
+      "id": "G1",
+      "name": "G · upper label",
+      "info": "Check ID",
+      "place": "Stepped group between F and the upper I label, above the central green. Both uploaded views also label a round structure G.",
+      "source": "MRU references"
+    },
+    {
+      "id": "I1",
+      "name": "I · upper label",
+      "info": "Check ID",
+      "place": "Narrow roof at the top beside the central cross road. Another I label appears below the field.",
+      "source": "MRU references"
+    },
+    {
+      "id": "K",
+      "name": "K Block",
+      "info": "Mapped",
+      "place": "Upper of two small courts along the left edge of the central playing field. The circular structure sits farther down this line.",
+      "source": "MRU references"
+    },
+    {
+      "id": "L?",
+      "name": "Possible L Block",
+      "info": "Check ID",
+      "place": "Unlabelled second court directly below K and above the round roof. L is documented near K, but the screenshots do not name this roof.",
+      "source": "MRU references"
+    },
+    {
+      "id": "G2",
+      "name": "G · circular pavilion",
+      "info": "Check ID",
+      "place": "Round pavilion below the K pair, just left of H. The campus names a G Block Mandala venue, but the record does not locate a specific roof.",
+      "source": "MRU references"
+    },
+    {
+      "id": "H",
+      "name": "H Block",
+      "info": "Mapped",
+      "place": "Lower side of the central field between the round G feature and lower I.",
+      "source": "MRU references"
+    },
+    {
+      "id": "I2",
+      "name": "I · lower label",
+      "info": "Check ID",
+      "place": "To the right of H, across the field from the other I. A further courtyard sits immediately to its right.",
+      "source": "MRU references"
+    },
+    {
+      "id": "DC",
+      "name": "Manav Rachna Dental College",
+      "info": "Mapped",
+      "place": "Large multi-wing complex across Campus Road from the central field, above the library. The historical plan associates Dental Sciences with Q.",
+      "source": "MRU references"
+    },
+    {
+      "id": "T",
+      "name": "Dr. O.P. Bhalla Central Library",
+      "info": "Documented",
+      "place": "Below Dental College on the right of the campus spine. The MRIIRS library directory places the library in T Block.",
+      "source": "MRU references"
+    },
+    {
+      "id": "SL",
+      "name": "School of Leadership and Management",
+      "info": "Check ID",
+      "place": "The school pin is at the lower end of the library cluster. No separate building edge can be established from that pin.",
+      "source": "MRU references"
+    },
+    {
+      "id": "CA",
+      "name": "Canteen area",
+      "info": "Mapped",
+      "place": "Left of B, inside the Surajkund Road boundary. The marker falls on a cluster of small structures.",
+      "source": "MRU references"
+    },
+    {
+      "id": "BP",
+      "name": "Bus parking",
+      "info": "Mapped",
+      "place": "Right of Dental and above the bio-composter label, beside the outer sports ground. Bus bays are visible in the aerial.",
+      "source": "MRU references"
+    },
+    {
+      "id": "P",
+      "name": "General parking",
+      "info": "Mapped",
+      "place": "Along the bottom edge below H and I. The map marks a broader hatched zone than the pin alone suggests.",
+      "source": "MRU references"
+    },
+    {
+      "id": "AP",
+      "name": "Surajkund approach",
+      "info": "Check access",
+      "place": "A round feature and fork sit left of D along Surajkund Road. The aerial also shows a landscaped forecourt.",
+      "source": "MRU references"
+    },
+    {
+      "id": "RD",
+      "name": "Manav Rachna Campus Road",
+      "info": "Mapped",
+      "place": "Runs along the lower edge, then turns up between the central blocks and the Dental and T cluster. The upper road links across the back.",
+      "source": "MRU references"
+    },
+    {
+      "id": "CT",
+      "name": "E/F court",
+      "info": "Documented",
+      "place": "The aerial shows a blue-and-red court just below E and F. MRU places a combined basketball and tennis facility in front of these blocks.",
+      "source": "MRU references"
+    },
+    {
+      "id": "LN",
+      "name": "Landscaped lawn",
+      "info": "Mapped",
+      "place": "Tree-lined open rectangle below the E/F court and to the right of B. This is separate from the large playing field farther right.",
+      "source": "MRU references"
+    },
+    {
+      "id": "GR",
+      "name": "Central playing field",
+      "info": "Check ID",
+      "place": "Large open field enclosed by the two central rows and the K pair. MRU places a cricket ground in front of K and L.",
+      "source": "MRU references"
+    },
+    {
+      "id": "EF",
+      "name": "Outer playing field",
+      "info": "Check ID",
+      "place": "Large rectangular outdoor ground immediately right of Dental, above bus parking and left of the far-right buildings.",
+      "source": "MRU references"
+    },
+    {
+      "id": "EA",
+      "name": "Eastern facilities",
+      "info": "Check ID",
+      "place": "The right margin shows detached buildings and a shooting-range label, with trees beyond. The reference cuts off part of this zone.",
+      "source": "MRU references"
+    },
+    {
+      "id": "BC",
+      "name": "Bio-composter area",
+      "info": "Mapped",
+      "place": "Below bus parking near the tree belt, to the right of the library group.",
+      "source": "MRU references"
+    }
+  ],
+  "samples": [
+    {
+      "code": "GATES",
+      "name": "Gates Computer Science Hall",
+      "rooms": [
+        {
+          "id": "G-10",
+          "floor": 0,
+          "name": "Lecture auditorium",
+          "kind": "Lecture hall",
+          "slot": 0
+        },
+        {
+          "id": "G-12",
+          "floor": 0,
+          "name": "CS reception",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "101",
+          "floor": 1,
+          "name": "Systems classroom",
+          "kind": "Lecture hall",
+          "slot": 0
+        },
+        {
+          "id": "108",
+          "floor": 1,
+          "name": "Data studio",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "204",
+          "floor": 2,
+          "name": "Teaching lab",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "220",
+          "floor": 2,
+          "name": "Dr. Aris Thorne",
+          "kind": "Office",
+          "slot": 1
+        },
+        {
+          "id": "301",
+          "floor": 3,
+          "name": "AI Supercomputing Lab",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "304",
+          "floor": 3,
+          "name": "Prof. David R. Miller",
+          "kind": "Office",
+          "slot": 1
+        },
+        {
+          "id": "310",
+          "floor": 3,
+          "name": "Robotics Bay",
+          "kind": "Lab",
+          "slot": 2
+        },
+        {
+          "id": "402",
+          "floor": 4,
+          "name": "Graduate seminar",
+          "kind": "Lecture hall",
+          "slot": 0
+        },
+        {
+          "id": "408",
+          "floor": 4,
+          "name": "Faculty lounge",
+          "kind": "Facility",
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "code": "LIB",
+      "name": "Green Central Library & Commons",
+      "rooms": [
+        {
+          "id": "L-01",
+          "floor": 0,
+          "name": "Loans and returns",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "L-02",
+          "floor": 0,
+          "name": "Cafe & Lounge",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "L-101",
+          "floor": 1,
+          "name": "Media Production Pods",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "L-105",
+          "floor": 1,
+          "name": "Digital archives",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "L-201",
+          "floor": 2,
+          "name": "Silent Study Halls",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "L-209",
+          "floor": 2,
+          "name": "Group study",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "L-302",
+          "floor": 3,
+          "name": "Research collections",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "L-310",
+          "floor": 3,
+          "name": "Compute lab",
+          "kind": "Lab",
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "code": "ENG-B",
+      "name": "Engineering Complex - Block B",
+      "rooms": [
+        {
+          "id": "B-01",
+          "floor": 0,
+          "name": "Cleanroom",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "B-12",
+          "floor": 0,
+          "name": "Electrical lab",
+          "kind": "Lab",
+          "slot": 1
+        },
+        {
+          "id": "B-101",
+          "floor": 1,
+          "name": "Mechatronics Workshop",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "B-110",
+          "floor": 1,
+          "name": "Lecture theatre",
+          "kind": "Lecture hall",
+          "slot": 1
+        },
+        {
+          "id": "B-204",
+          "floor": 2,
+          "name": "Teaching lab",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "B-218",
+          "floor": 2,
+          "name": "Dr. Katherine Vance",
+          "kind": "Office",
+          "slot": 1
+        },
+        {
+          "id": "B-208",
+          "floor": 2,
+          "name": "Precision lab",
+          "kind": "Lab",
+          "slot": 2
+        },
+        {
+          "id": "B-301",
+          "floor": 3,
+          "name": "Hardware Prototyping Lab",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "B-308",
+          "floor": 3,
+          "name": "Prof. David Vance",
+          "kind": "Office",
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "code": "LAB",
+      "name": "Innovation Core & Labs",
+      "rooms": [
+        {
+          "id": "I-01",
+          "floor": 0,
+          "name": "Visitor reception",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "I-04",
+          "floor": 0,
+          "name": "Cleanroom",
+          "kind": "Lab",
+          "slot": 1
+        },
+        {
+          "id": "I-111",
+          "floor": 1,
+          "name": "Innovation studio",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "I-120",
+          "floor": 1,
+          "name": "Dr. Priya Rao",
+          "kind": "Office",
+          "slot": 1
+        },
+        {
+          "id": "I-204",
+          "floor": 2,
+          "name": "Microgrid lab",
+          "kind": "Lab",
+          "slot": 0
+        },
+        {
+          "id": "I-211",
+          "floor": 2,
+          "name": "Project gallery",
+          "kind": "Facility",
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "code": "ADMIN",
+      "name": "Admin & Student Services Tower",
+      "rooms": [
+        {
+          "id": "A-01",
+          "floor": 0,
+          "name": "Student help desk",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "A-05",
+          "floor": 0,
+          "name": "Admissions",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "A-105",
+          "floor": 1,
+          "name": "Registrar",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "A-111",
+          "floor": 1,
+          "name": "Financial aid",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "A-202",
+          "floor": 2,
+          "name": "Examinations",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "A-214",
+          "floor": 2,
+          "name": "Careers office",
+          "kind": "Office",
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "code": "REC",
+      "name": "Campus Sports & Recreation Centre",
+      "rooms": [
+        {
+          "id": "R-01",
+          "floor": 0,
+          "name": "Equipment desk",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "R-02",
+          "floor": 0,
+          "name": "Indoor courts",
+          "kind": "Facility",
+          "slot": 1
+        },
+        {
+          "id": "R-105",
+          "floor": 1,
+          "name": "Fitness studio",
+          "kind": "Facility",
+          "slot": 0
+        },
+        {
+          "id": "R-108",
+          "floor": 1,
+          "name": "Activity room",
+          "kind": "Facility",
+          "slot": 1
+        }
+      ]
+    }
+  ]
+}

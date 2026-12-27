@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob:; font-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>CampusConnect | Offline browser checks</title>
+<style id="theme">
+*{box-sizing:border-box}
+body{background:#f3f6fc;color:#14294b;font:16px/1.45 "Segoe UI",sans-serif;margin:0}
+main{max-width:1320px;margin:auto;padding:28px clamp(14px,3vw,40px)}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:6px 0 0;letter-spacing:-.035em;font-size:clamp(24px,4vw,36px)}
+h2{font-size:17px;margin:0 0 10px}
+p{max-width:85ch;margin:10px 0 20px;color:#475c7a}
+small{color:#254bbd;letter-spacing:.09em;font-weight:700}
+#panels{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:#fff;border:1px solid #d9e2f1;padding:18px;border-radius:14px}
+strong{color:#2348ad} [data-state=PASS]{color:#076954} [data-state=FAIL],[data-state=INCOMPLETE]{color:#a82728}
+pre{font:14px/1.55 "Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#324b69;margin:8px 0 0}
+button{font:600 14px "Segoe UI",sans-serif;padding:11px 14px;border:1px solid #c6d2ea;border-radius:9px;cursor:pointer;background:#fff;color:#183773}
+#download{background:#224dcc;color:#fff;border-color:#224dcc}
+#views{display:grid;grid-template-columns:390fr 768fr 1440fr;gap:8px;align-items:start}
+figure{margin:0;overflow:hidden;border-radius:8px;background:white}
+iframe{border:none;display:block;transform-origin:top left}
+@media(max-width:780px){#panels{grid-template-columns:1fr}main{padding-top:16px}article{padding:12px}#views{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>CAMPUSCONNECT / PHASE B</small><h1 id="status">Running browser checks</h1></div>
+<div><button id="rerun">Run again</button> <button id="download">Save results</button></div></header>
+<p>Keep this tab visible until all three results appear. The suite checks __COUNT__ routes and tests the 3D campus by reading WebGL pixels after camera changes. Everything runs locally with sample data.</p>
+<div id="panels"></div>
+<p id="hint">The previews below are scaled to fit. Each frame runs at the width shown on its card. External fonts are disabled for this offline test.</p>
+<div id="views"></div>
+</main>
+<script>
+function runChecks(framePath) {
+  const status = document.getElementById('status');
+  const panels = document.getElementById('panels');
+  const views = document.getElementById('views');
+  const start = new Date().toISOString();
+  const frames = [[390,844,'Mobile'],[768,1000,'Tablet'],[1440,1000,'Desktop']].map(([width,height,name])=>{
+    const panel=document.createElement('article');
+    const title=document.createElement('h2'), state=document.createElement('strong'), detail=document.createElement('pre');
+    title.textContent=name+' / '+width+' x '+height;
+    state.textContent='Starting';
+    panel.append(title,state,detail);
+    panels.append(panel);
+    const box=document.createElement('figure');
+    const iframe=document.createElement('iframe');
+    iframe.width=width;iframe.height=height;iframe.title=name+' test viewport';
+    iframe.src=framePath+'?width='+width;
+    box.append(iframe);views.append(box);
+    new ResizeObserver(()=>{
+      const scale=box.clientWidth/width;
+      iframe.style.transform='scale('+scale+')';box.style.height=height*scale+'px';
+    }).observe(box);
+    return {iframe,width,state,detail,title,done:false};
+  });
+  addEventListener('message',e=>{
+    const target=frames.find(f=>f.iframe.contentWindow===e.source);
+    if(!target || !Array.isArray(e.data?.problems) || !Array.isArray(e.data?.notes))return;
+    const {label,checks,problems,notes}=e.data;
+    target.done=label==='DONE';
+    const result=target.done?(problems.length?'FAIL':'PASS'):'RUNNING';
+    target.state.dataset.state=result;
+    target.state.textContent=result+' / '+checks+' checks / '+problems.length+' failures';
+    target.detail.textContent=[target.done?'':label,...notes,...problems].filter(Boolean).join('\n');
+    if(frames.every(f=>f.done)){
+      const ok=frames.every(f=>f.state.dataset.state==='PASS');
+      status.textContent=ok?'All three viewports passed':'Review failed checks';
+      document.title='CampusConnect | '+status.textContent;
+    }
+  });
+  setTimeout(()=>{
+    if(frames.every(f=>f.done))return;
+    status.textContent='Some checks are incomplete';
+    for(const f of frames.filter(f=>!f.done)){
+      f.state.dataset.state='INCOMPLETE';
+      f.state.textContent='INCOMPLETE / No final result';
+    }
+  },90000);
+  document.getElementById('rerun').onclick=()=>location.reload();
+  document.getElementById('download').onclick=()=>{
+    const report=['CampusConnect | Phase B | '+start,status.textContent,
+      ...frames.map(f=>[f.title.textContent,f.state.textContent,f.detail.textContent].join('\n'))].join('\n\n');
+    const a=document.createElement('a');
+    a.download='CampusConnect-browser-results.txt';
+    a.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+}
+__START__
+</script></body></html>

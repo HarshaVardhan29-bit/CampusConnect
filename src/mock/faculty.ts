@@ -1,0 +1,73 @@
+import { FacultyMember, UniversityAnnouncement } from '../types/faculty';
+
+export const mockFaculty: FacultyMember[] = [
+  {
+    id: 'fac-01',
+    name: 'Prof. David R. Miller',
+    title: 'Professor of Computer Science & AI Chair',
+    department: 'Computer Science',
+    email: 'd.miller@stanford.edu',
+    office: 'Gates CS Building, Room 304',
+    building: 'Gates Hall',
+    consultationHours: 'Tue & Thu: 2:00 PM – 4:30 PM',
+    researchInterests: ['Distributed Agent Systems', 'Spatial Computing', 'Neural Graph Architectures'],
+    isAvailableToday: true,
+    avatarInitials: 'DM',
+  },
+  {
+    id: 'fac-02',
+    name: 'Dr. Katherine Vance',
+    title: 'Associate Professor of Electrical Engineering',
+    department: 'Electrical Engineering',
+    email: 'k.vance@stanford.edu',
+    office: 'Engineering Hub, Room B-218',
+    building: 'Engineering Hub',
+    consultationHours: 'Mon & Wed: 10:00 AM – 12:30 PM',
+    researchInterests: ['IoT Mesh Protocols', 'Embedded VLSI', 'Low-power Sensor Arrays'],
+    isAvailableToday: false,
+    avatarInitials: 'KV',
+  },
+  {
+    id: 'fac-03',
+    name: 'Dr. Aris Thorne',
+    title: 'Senior Lecturer, Human-Computer Interaction',
+    department: 'Computer Science',
+    email: 'a.thorne@stanford.edu',
+    office: 'Gates CS Building, Room 220',
+    building: 'Gates Hall',
+    consultationHours: 'Fri: 1:00 PM – 3:30 PM',
+    researchInterests: ['Spatial UX/UI', '3D Wayfinding', 'Augmented Campus Interfaces'],
+    isAvailableToday: true,
+    avatarInitials: 'AT',
+  },
+];
+
+export const mockAnnouncements: UniversityAnnouncement[] = [
+  {
+    id: 'ann-01',
+    title: 'Scheduled Micro-Grid Sensor Array Firmware Update',
+    content: 'Campus IoT nodes in Block B and Gates Hall will undergo a 10-minute calibration cycle tonight at 02:00 AM.',
+    category: 'Maintenance',
+    publishedAt: 'Today, 11:30 AM',
+    author: 'Campus Facilities Operations',
+    pinned: true,
+  },
+  {
+    id: 'ann-02',
+    title: 'Spring 2025 Autonomous Shuttle Route Expansion',
+    content: 'Two additional autonomous electric transit pods are now active between Central Library and Innovation Pavilion.',
+    category: 'Campus Life',
+    publishedAt: 'Yesterday, 02:15 PM',
+    author: 'Department of Transportation',
+    pinned: false,
+  },
+  {
+    id: 'ann-03',
+    title: 'Final Examination Consultation Booking Open',
+    content: 'Student portal consultation schedules with departmental faculty advisors are now unlocked for Week 10.',
+    category: 'Academic',
+    publishedAt: 'Feb 22, 2025',
+    author: 'Office of the University Registrar',
+    pinned: false,
+  },
+];
