@@ -738,7 +738,6 @@
   .premFooterCol a{font-size:12px;line-height:1.7}
   .premFooterBottom{font-size:10px;padding-top:18px}
 }
-}
 @media(max-width:420px){
   .premFeaturesInner{grid-template-columns:1fr}
   .premH1{font-size:32px}
