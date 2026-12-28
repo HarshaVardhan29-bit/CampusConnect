@@ -653,26 +653,60 @@
   .premFooterLinks{gap:32px}
 }
 @media(max-width:768px){
-  .premHero{height:100svh;min-height:580px;max-height:900px}
-  .premHeroContent{width:100%;padding:84px 20px 140px}
-  .premH1{font-size:clamp(36px,9vw,54px);letter-spacing:-1.2px}
-  .premHeroDesc{font-size:14.5px;line-height:1.65}
-  .premSocialProof{flex-wrap:wrap;gap:12px;row-gap:14px}
-  .premProofStat{font-size:13px}
+  /* Hide hero background image on mobile, show gradient + particles */
+  .premHeroBg{display:none}
+  .premHeroOverlay{
+    background:linear-gradient(180deg,transparent 0%,rgba(4,10,24,.25) 40%,rgba(4,10,24,.75) 100%);
+  }
+  .premHero{
+    height:100svh;min-height:620px;max-height:900px;
+    background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(37,99,235,.18) 0%,transparent 65%),radial-gradient(ellipse 70% 50% at 20% 75%,rgba(56,189,248,.12) 0%,transparent 55%),#060d1a;
+  }
+  
+  /* More visible particles on mobile */
+  .premParticle{width:4px;height:4px;opacity:.6}
+  
+  /* Center-aligned hero content */
+  .premHeroContent{width:100%;padding:90px 20px 140px;text-align:center;align-items:center}
+  .premWelcomePill{margin-left:auto;margin-right:auto}
+  .premH1{font-size:clamp(38px,10vw,54px);letter-spacing:-1.5px;line-height:1.08}
+  .premH1White,.premH1Gradient,.premH1Green{display:inline}
+  .premHeroDesc{font-size:15px;line-height:1.7;max-width:100%;text-align:center}
+  .premHeroCtas{justify-content:center;width:100%}
+  .premSocialProof{flex-wrap:wrap;gap:12px;row-gap:14px;justify-content:center}
+  .premProofStat{font-size:13.5px}
+  .premProofStat strong{font-size:15px}
+  
+  /* Navigation - compact */
+  .premNavInner{padding:0 16px;height:58px}
+  .premLogoMain{font-size:14px;letter-spacing:-.2px}
+  .premLogoSub{font-size:7px;letter-spacing:.18em}
+  .premLogo svg{width:26px;height:26px}
+  .premLoginBtn{font-size:12px;padding:7px 14px;gap:4px;border-radius:8px}
+  .premLoginBtn svg{width:12px;height:12px}
+  .premHamburger{padding:5px}
+  
+  /* Features */
   .premFeatures{margin-top:-40px;padding:0 16px}
   .premFeaturesInner{grid-template-columns:1fr 1fr;gap:12px}
+  
+  /* Sections */
   .premSmarterSection{padding:52px 20px}
   .premStatsGrid{grid-template-columns:1fr 1fr;gap:16px}
   .premExperienceSection{padding:52px 20px}
   .premExploreCta{padding:52px 20px}
-  .premFooter{padding:48px 20px 28px}
-  .premFooterTop{gap:40px;margin-bottom:36px}
-  .premFooterBrand{max-width:100%}
-  .premFooterLinks{flex-direction:column;gap:28px;width:100%}
-  .premFooterCol{min-width:auto;width:100%}
-  .premFooterBottom{font-size:11px;gap:8px;justify-content:center;text-align:center}
-  .premNavInner{padding:0 16px;height:64px}
-  .premLogoSub{font-size:7.5px}
+  
+  /* Footer - better mobile layout */
+  .premFooter{padding:44px 18px 22px}
+  .premFooterTop{gap:32px;margin-bottom:28px;flex-direction:column;align-items:flex-start}
+  .premFooterBrand{max-width:100%;width:100%}
+  .premFooterTagline{max-width:100%;font-size:13px;line-height:1.72}
+  .premFooterLinks{flex-direction:row;gap:clamp(20px,5vw,32px);width:100%;justify-content:space-between;flex-wrap:wrap}
+  .premFooterCol{min-width:130px;flex:1 1 130px}
+  .premFooterCol h4{font-size:10px;letter-spacing:.18em;margin-bottom:7px}
+  .premFooterCol a{font-size:12.5px;line-height:1.65}
+  .premFooterBottom{font-size:10.5px;gap:6px;justify-content:center;text-align:center;flex-direction:column;line-height:1.7;padding-top:20px}
+  .premFooterSep{display:none}
 }
 @media(max-width:600px){
   .premH1{letter-spacing:-1px;font-size:38px}
@@ -684,20 +718,26 @@
 }
 @media(max-width:480px){
   .premFeaturesInner{grid-template-columns:1fr}
-  .premH1{font-size:34px}
+  .premH1{font-size:34px;letter-spacing:-1px}
   .premHeroDesc{font-size:13.5px}
+  .premNavInner{height:56px;padding:0 14px}
+  .premLogoMain{font-size:13px}
+  .premLogoSub{font-size:6.5px}
+  .premLogo svg{width:24px;height:24px}
+  .premLoginBtn{font-size:11.5px;padding:7px 12px}
   .featCard{padding:14px 13px 13px}
   .featCardBody h3{font-size:13px}
   .featCardBody p{font-size:11.5px}
   .premHeroCtas{gap:10px}
   .premCtaPrimary,.premCtaSecondary{font-size:13.5px;padding:11px 18px}
-  .premNavInner{height:60px}
-  .premLogoMain{font-size:15px}
-  .premFooter{padding:40px 16px 24px}
-  .premFooterTagline{font-size:12.5px}
-  .premFooterCol h4{font-size:10px}
-  .premFooterCol a{font-size:12.5px}
-  .premFooterBottom{font-size:10.5px}
+  .premFooter{padding:36px 14px 20px}
+  .premFooterTagline{font-size:12px;line-height:1.75}
+  .premFooterLinks{gap:16px}
+  .premFooterCol{min-width:120px;flex:1 1 120px}
+  .premFooterCol h4{font-size:9.5px;letter-spacing:.2em}
+  .premFooterCol a{font-size:12px;line-height:1.7}
+  .premFooterBottom{font-size:10px;padding-top:18px}
+}
 }
 @media(max-width:420px){
   .premFeaturesInner{grid-template-columns:1fr}
